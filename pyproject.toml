@@ -8,6 +8,7 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "xxhash (>=3.6.0,<4.0.0)"
 ]
 
 [tool.ruff]

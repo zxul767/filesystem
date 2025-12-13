@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Generator, Iterator, Optional
 
 import structlog
+import xxhash
 
 log = structlog.get_logger(__name__)
 
@@ -45,9 +46,16 @@ def compute_md5_hash_ssd(filepath: Path) -> str:
     return hash_md5.hexdigest()
 
 
+# TODO: should we deprecate the `file_size` parameter?
 def compute_weak_hash(
-    filepath: Path, *, file_size: int, chunk_size: int = SMALL_CHUNK_SIZE
+    filepath: Path,
+    *,
+    file_size: Optional[int] = None,
+    chunk_size: int = SMALL_CHUNK_SIZE,
 ) -> str:
+    if file_size is None:
+        file_size = filepath.stat().st_size  # bytes
+
     with filepath.open("rb") as f:
         if file_size <= chunk_size:
             data = f.read()  # Read the entire file if it's smaller than chunk_size
@@ -56,7 +64,7 @@ def compute_weak_hash(
             f.seek(-chunk_size, os.SEEK_END)
             last_chunk = f.read(chunk_size)
             data = first_chunk + last_chunk
-    return hashlib.md5(data).hexdigest()
+    return xxhash.xxh64(data).hexdigest()
 
 
 def looks_like_md5_hash(s: str) -> bool:
