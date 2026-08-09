@@ -17,7 +17,7 @@ lint.select = ["E", "F", "I"]
 
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^8.4.1"
+pytest = "^9.0.3"
 mypy = "^1.17.1"
 ruff = "^0.12.9"
 structlog = "^25.4.0"
