@@ -107,12 +107,12 @@ def find_empty_directories(root: Path, recursively: bool = True) -> Iterator[Pat
     if not root.is_dir():
         raise ValueError(f"{root} is not a directory")
 
-    def _find(root: Path) -> Iterator[Path]:
+    def _find(root: Path, *, include_root: bool = False) -> Iterator[Path]:
         for path in root.iterdir():
             if path.is_dir() and recursively:
-                yield from _find(path)
+                yield from _find(path, include_root=True)
 
-        if not any(root.iterdir()):
+        if include_root and not any(root.iterdir()):
             yield root
 
     yield from _find(root)

@@ -28,6 +28,10 @@ def setup_test_folder(
 
 # Tests
 # ------------------------------------------------------------------------------
+def test_does_not_find_empty_root(tmp_path: Path) -> None:
+    assert list(find_empty_directories(tmp_path)) == []
+
+
 def test_can_find_immediate_empty_folders(tmp_path: Path) -> None:
     setup_test_folder(
         root=tmp_path,
