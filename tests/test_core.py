@@ -69,3 +69,13 @@ def test_can_find_nested_empty_folders_dynamically(tmp_path: Path) -> None:
     second.rmdir()
     # after deleting the two nested folders, the parent should now be empty too
     assert next(folders) == (tmp_path / "empties-parent")
+
+
+def test_can_find_immediate_empty_folders_non_recursively(tmp_path: Path) -> None:
+    setup_test_folder(
+        root=tmp_path,
+        empty_dirs=["folder-1", "folder-2/subfolder"],
+        non_empty_dirs={"folder-3": ["test.txt"]},
+    )
+    result = {p.name for p in find_empty_directories(tmp_path, recursively=False)}
+    assert result == {"folder-1"}
